@@ -1,0 +1,10 @@
+/* Enhancements for the static PartBart prototype. Replace this adapter with API calls when a backend is added. */
+window.PartBartFeatures = {
+  profile(){ return JSON.parse(localStorage.getItem('currentUser') || '{}'); },
+  updateProfile(fields){ const user={...this.profile(),...fields}; localStorage.setItem('currentUser',JSON.stringify(user)); PartBart.notify('تم تحديث ملفك الشخصي بنجاح.'); return user; },
+  useLocation(done){ if(!navigator.geolocation){PartBart.toast('المتصفح لا يدعم تحديد الموقع','info');return} PartBart.toast('جارٍ تحديد موقعك…','info'); navigator.geolocation.getCurrentPosition(p=>{localStorage.setItem('partLocation',JSON.stringify({lat:p.coords.latitude,lng:p.coords.longitude,updatedAt:Date.now()}));PartBart.toast('تم تحديث موقعك بنجاح ✓');done?.(p.coords)},()=>PartBart.toast('تعذر الوصول للموقع. يمكنك اختيار المنطقة يدويًا.','info'),{enableHighAccuracy:true,timeout:10000}); },
+  sendMessage(jobId,text){if(!text.trim())return;const d=PartBart.data();d.messages=d.messages||[];d.messages.push({id:crypto.randomUUID(),jobId,text,from:'user',date:new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'})});PartBart.save(d);PartBart.notify('تم إرسال رسالتك إلى جهة التوظيف.');},
+  skip(jobId){const d=PartBart.data();d.skipped=[...(d.skipped||[]),jobId];PartBart.save(d);PartBart.toast('لن نقترح هذه الفرصة مجددًا.');},
+  wallet(){const d=PartBart.data();return d.wallet||{balance:2450,transactions:[{title:'مساعد مبرمج — دفعة يوليو',date:'2026-07-20',amount:1500,type:'دخل'},{title:'منسق فعاليات — دفعة يونيو',date:'2026-06-28',amount:950,type:'دخل'}]};},
+  withdraw(){const d=PartBart.data(),w=this.wallet();if(w.balance<=0)return PartBart.toast('لا يوجد رصيد متاح للسحب','info');w.transactions.unshift({title:'طلب سحب إلى الحساب البنكي',date:new Date().toISOString().slice(0,10),amount:-w.balance,type:'سحب'});w.balance=0;d.wallet=w;PartBart.save(d);PartBart.notify('تم استلام طلب السحب وسيُراجع خلال يومي عمل.');PartBart.toast('تم إرسال طلب السحب ✓');}
+};

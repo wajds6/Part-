@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>إنشاء حساب | Part | بارت</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f7fb;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    color:#1f2937;
+}
+
+.container{
+    width:100%;
+    max-width:600px;
+    background:white;
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 10px 40px rgba(0,0,0,.08);
+}
+
+.logo{
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+    color:#2463df;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#777;
+    margin-bottom:30px;
+}
+
+.account-types{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.account-type{
+    border:2px solid #eee;
+    border-radius:14px;
+    padding:20px;
+    text-align:center;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.account-type:hover{
+    border-color:#2463df;
+}
+
+.account-type.selected{
+    border-color:#2463df;
+    background:#f0f5ff;
+    color:#2463df;
+}
+
+.account-type .icon{
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.form-group{
+    margin-bottom:16px;
+}
+
+.form-group label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:7px;
+    font-size:14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+    padding:13px;
+    border:1px solid #ddd;
+    border-radius:9px;
+    outline:none;
+    font-size:14px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+    border-color:#2463df;
+}
+
+textarea{
+    resize:vertical;
+    min-height:90px;
+}
+
+.hidden{
+    display:none;
+}
+
+.btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#2463df;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.btn:hover{
+    background:#1853c7;
+}
+
+.login-link{
+    text-align:center;
+    margin-top:20px;
+    color:#777;
+}
+
+.login-link a{
+    color:#2463df;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.success{
+    display:none;
+    text-align:center;
+    padding:20px;
+    color:#16a34a;
+    background:#ecfdf5;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+@media(max-width:500px){
+
+.container{
+    padding:25px 20px;
+}
+
+.account-types{
+    grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<div class="logo">
+Part | بارت
+</div>
+
+
+<p class="subtitle">
+أنشئ حسابك وابدأ رحلتك مع بارت
+</p>
+
+
+<div class="success" id="successMessage">
+تم إنشاء حسابك بنجاح! 🎉
+</div>
+
+
+<h3 style="margin-bottom:15px;">
+اختر نوع الحساب
+</h3>
+
+
+<div class="account-types">
+
+
+<div
+class="account-type selected"
+id="jobSeekerType"
+onclick="selectAccount('jobseeker')"
+>
+
+<div class="icon">
+👤
+</div>
+
+<strong>
+باحث عن عمل
+</strong>
+
+<p style="font-size:12px;margin-top:7px;color:#777;">
+أبحث عن وظيفة بدوام جزئي
+</p>
+
+</div>
+
+
+<div
+class="account-type"
+id="employerType"
+onclick="selectAccount('employer')"
+>
+
+<div class="icon">
+🏢
+</div>
+
+<strong>
+جهة توظيف
+</strong>
+
+<p style="font-size:12px;margin-top:7px;color:#777;">
+أبحث عن موظفين بدوام جزئي
+</p>
+
+</div>
+
+</div>
+
+
+<form id="registerForm">
+
+
+<!-- بيانات مشتركة -->
+
+
+<div class="form-group">
+
+<label>
+الاسم
+</label>
+
+<input
+type="text"
+id="name"
+placeholder="أدخل الاسم"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+البريد الإلكتروني
+</label>
+
+<input
+type="email"
+id="email"
+placeholder="example@email.com"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+كلمة المرور
+</label>
+
+<input
+type="password"
+id="password"
+placeholder="أدخل كلمة المرور"
+required
+>
+
+</div>
+
+
+<!-- الباحث عن عمل -->
+
+
+<div id="jobSeekerFields">
+
+
+<div class="form-group">
+
+<label>
+العمر
+</label>
+
+<input
+type="number"
+id="age"
+placeholder="العمر"
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+المدينة
+</label>
+
+<select id="city">
+
+<option value="">
+اختر المدينة
+</option>
+
+<option>
+الرياض
+</option>
+
+<option>
+جدة
+</option>
+
+<option>
+مكة
+</option>
+
+<option>
+المدينة المنورة
+</option>
+
+<option>
+الدمام
+</option>
+
+<option>
+الخبر
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+المؤهل
+</label>
+
+<input
+type="text"
+id="qualification"
+placeholder="مثال: بكالوريوس"
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+التخصص
+</label>
+
+<input
+type="text"
+id="major"
+placeholder="مثال: علوم حاسب"
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+المهارات
+</label>
+
+<textarea
+id="skills"
+placeholder="اكتب مهاراتك مثل: التواصل، التصميم، البرمجة..."
+></textarea>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+عدد ساعات العمل المتاحة
+</label>
+
+<select id="availableHours">
+
+<option>
+1 - 3 ساعات
+</option>
+
+<option>
+4 - 6 ساعات
+</option>
+
+<option>
+7 - 8 ساعات
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+الفترة المناسبة للعمل
+</label>
+
+<select id="workTime">
+
+<option>
+صباحية
+</option>
+
+<option>
+مسائية
+</option>
+
+<option>
+مرنة
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+هل تفضل العمل عن بعد؟
+</label>
+
+<select id="remote">
+
+<option>
+نعم
+</option>
+
+<option>
+لا
+</option>
+
+<option>
+لا مانع
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+السيرة الذاتية
+</label>
+
+<input
+type="file"
+id="cv"
+accept=".pdf,.doc,.docx"
+>
+
+</div>
+
+
+</div>
+
+
+<!-- جهة التوظيف -->
+
+
+<div
+id="employerFields"
+class="hidden"
+>
+
+
+<div class="form-group">
+
+<label>
+اسم المنشأة
+</label>
+
+<input
+type="text"
+id="companyName"
+placeholder="اسم الشركة أو المؤسسة"
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+نوع المنشأة
+</label>
+
+<select id="companyType">
+
+<option>
+شركة
+</option>
+
+<option>
+مؤسسة
+</option>
+
+<option>
+متجر
+</option>
+
+<option>
+مشروع ناشئ
+</option>
+
+<option>
+جهة أخرى
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+رقم السجل التجاري أو بيانات المنشأة
+</label>
+
+<input
+type="text"
+id="commercialNumber"
+placeholder="رقم السجل التجاري"
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+مدينة المنشأة
+</label>
+
+<select id="companyCity">
+
+<option>
+الرياض
+</option>
+
+<option>
+جدة
+</option>
+
+<option>
+مكة
+</option>
+
+<option>
+المدينة المنورة
+</option>
+
+<option>
+الدمام
+</option>
+
+<option>
+الخبر
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+رقم التواصل
+</label>
+
+<input
+type="tel"
+id="phone"
+placeholder="05xxxxxxxx"
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+عدد الموظفين المطلوبين
+</label>
+
+<input
+type="number"
+id="employeesNeeded"
+min="1"
+value="1"
+>
+
+</div>
+
+
+</div>
+
+
+<button
+type="submit"
+class="btn"
+>
+إنشاء الحساب
+</button>
+
+
+</form>
+
+
+<div class="login-link">
+
+لديك حساب بالفعل؟
+
+<a href="login.html">
+تسجيل الدخول
+</a>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+
+let accountType = "jobseeker";
+
+
+function selectAccount(type){
+
+accountType = type;
+
+
+const jobSeekerType =
+document.getElementById("jobSeekerType");
+
+const employerType =
+document.getElementById("employerType");
+
+const jobSeekerFields =
+document.getElementById("jobSeekerFields");
+
+const employerFields =
+document.getElementById("employerFields");
+
+
+if(type === "jobseeker"){
+
+jobSeekerType.classList.add("selected");
+
+employerType.classList.remove("selected");
+
+jobSeekerFields.classList.remove("hidden");
+
+employerFields.classList.add("hidden");
+
+}
+
+
+else{
+
+employerType.classList.add("selected");
+
+jobSeekerType.classList.remove("selected");
+
+jobSeekerFields.classList.add("hidden");
+
+employerFields.classList.remove("hidden");
+
+}
+
+}
+
+
+document
+.getElementById("registerForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+
+const name =
+document.getElementById("name").value;
+
+const email =
+document.getElementById("email").value;
+
+
+const user = {
+
+name:name,
+
+email:email,
+
+accountType:accountType
+
+};
+
+
+if(accountType === "jobseeker"){
+
+user.age =
+document.getElementById("age").value;
+
+user.city =
+document.getElementById("city").value;
+
+user.qualification =
+document.getElementById("qualification").value;
+
+user.major =
+document.getElementById("major").value;
+
+user.skills =
+document.getElementById("skills").value;
+
+user.availableHours =
+document.getElementById("availableHours").value;
+
+user.workTime =
+document.getElementById("workTime").value;
+
+user.remote =
+document.getElementById("remote").value;
+
+}
+
+
+else{
+
+user.companyName =
+document.getElementById("companyName").value;
+
+user.companyType =
+document.getElementById("companyType").value;
+
+user.commercialNumber =
+document.getElementById("commercialNumber").value;
+
+user.companyCity =
+document.getElementById("companyCity").value;
+
+user.phone =
+document.getElementById("phone").value;
+
+user.employeesNeeded =
+document.getElementById("employeesNeeded").value;
+
+}
+
+
+localStorage.setItem(
+"currentUser",
+JSON.stringify(user)
+);
+
+
+localStorage.setItem(
+"isLoggedIn",
+"true"
+);
+
+
+document
+.getElementById("successMessage")
+.style.display="block";
+
+
+setTimeout(function(){
+
+
+if(accountType === "jobseeker"){
+
+window.location.href =
+"dashboard.html";
+
+}
+
+else{
+
+window.location.href =
+"employer-dashboard.html";
+
+}
+
+
+},1000);
+
+
+});
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>لوحة جهة التوظيف | Part | بارت</title>
+    <link rel="stylesheet" href="part-bart-ui.css">
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f7fb;
+    color:#1f2937;
+}
+
+button,input,select,textarea{
+    font-family:inherit;
+}
+
+.topbar{
+    height:70px;
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 30px;
+    border-bottom:1px solid #eee;
+    position:fixed;
+    top:0;
+    right:0;
+    left:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+    color:#2463df;
+}
+
+.top-actions{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.notification-btn{
+    position:relative;
+    background:#f5f7fb;
+    border:none;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:20px;
+}
+
+.notification-badge{
+    position:absolute;
+    top:-2px;
+    left:-2px;
+    background:#ef4444;
+    color:white;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    font-size:11px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.company-mini{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.company-avatar{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#2463df;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+.sidebar{
+    position:fixed;
+    top:70px;
+    right:0;
+    width:250px;
+    height:calc(100vh - 70px);
+    background:white;
+    border-left:1px solid #eee;
+    padding:25px 15px;
+    overflow-y:auto;
+    z-index:900;
+}
+
+.sidebar-title{
+    color:#888;
+    font-size:13px;
+    margin:10px 15px 15px;
+}
+
+.nav-item{
+    width:100%;
+    padding:13px 15px;
+    border:none;
+    background:transparent;
+    border-radius:10px;
+    text-align:right;
+    cursor:pointer;
+    margin-bottom:5px;
+    font-size:15px;
+    color:#555;
+    transition:.2s;
+}
+
+.nav-item:hover{
+    background:#f0f5ff;
+    color:#2463df;
+}
+
+.nav-item.active{
+    background:#2463df;
+    color:white;
+}
+
+.logout{
+    color:#ef4444;
+}
+
+.main{
+    margin-right:250px;
+    padding:100px 35px 40px;
+    min-height:100vh;
+}
+
+.page-section{
+    display:none;
+}
+
+.page-section.active{
+    display:block;
+    animation:fadeIn .3s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(5px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.welcome{
+    background:linear-gradient(135deg,#2463df,#4f83ed);
+    color:white;
+    border-radius:20px;
+    padding:30px;
+    margin-bottom:25px;
+}
+
+.welcome h1{
+    margin-bottom:10px;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-bottom:30px;
+}
+
+.stat-card{
+    background:white;
+    padding:22px;
+    border-radius:16px;
+    border:1px solid #eee;
+}
+
+.stat-card h3{
+    font-size:28px;
+    color:#2463df;
+    margin-bottom:5px;
+}
+
+.stat-card p{
+    color:#777;
+    font-size:14px;
+}
+
+.section-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+}
+
+.section-header h2{
+    font-size:22px;
+}
+
+.table-card{
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:15px;
+    text-align:right;
+    border-bottom:1px solid #eee;
+}
+
+th{
+    color:#777;
+    font-size:14px;
+}
+
+.status{
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.active-status{
+    background:#ecfdf5;
+    color:#16a34a;
+}
+
+.pending{
+    background:#fff7ed;
+    color:#ea580c;
+}
+
+.interview{
+    background:#eff6ff;
+    color:#2563eb;
+}
+
+.btn{
+    padding:11px 18px;
+    border:none;
+    border-radius:9px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.primary{
+    background:#2463df;
+    color:white;
+}
+
+.secondary{
+    background:#eef4ff;
+    color:#2463df;
+}
+
+.danger{
+    background:#fff1f1;
+    color:#ef4444;
+}
+
+.form-card{
+    background:white;
+    padding:30px;
+    border-radius:18px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.form-group.full{
+    grid-column:1/-1;
+}
+
+.form-group label{
+    font-size:14px;
+    font-weight:bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    padding:13px;
+    border:1px solid #ddd;
+    border-radius:9px;
+    outline:none;
+}
+
+.form-group textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+.form-actions{
+    margin-top:25px;
+    display:flex;
+    gap:10px;
+}
+
+.candidate-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.candidate-card{
+    background:white;
+    border-radius:16px;
+    padding:22px;
+    border:1px solid #eee;
+}
+
+.candidate-avatar{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    background:#eef4ff;
+    color:#2463df;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.candidate-card h3{
+    margin-bottom:7px;
+}
+
+.candidate-card p{
+    color:#777;
+    font-size:14px;
+    margin-bottom:12px;
+}
+
+.match{
+    color:#16a34a;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.empty-state{
+    background:white;
+    padding:60px 20px;
+    text-align:center;
+    border-radius:16px;
+    color:#777;
+}
+
+.empty-state div{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.menu-btn{
+    display:none;
+    border:none;
+    background:transparent;
+    font-size:25px;
+    cursor:pointer;
+}
+
+@media(max-width:1000px){
+
+.stats-grid{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.candidate-grid{
+    grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:750px){
+
+.menu-btn{
+    display:block;
+}
+
+.sidebar{
+    transform:translateX(100%);
+    transition:.3s;
+}
+
+.sidebar.open{
+    transform:translateX(0);
+}
+
+.main{
+    margin-right:0;
+    padding:90px 15px 30px;
+}
+
+.stats-grid{
+    grid-template-columns:1fr 1fr;
+}
+
+.candidate-grid{
+    grid-template-columns:1fr;
+}
+
+.form-grid{
+    grid-template-columns:1fr;
+}
+
+.form-group.full{
+    grid-column:auto;
+}
+
+.company-mini span{
+    display:none;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<header class="topbar">
+
+<button class="menu-btn" onclick="toggleSidebar()">
+☰
+</button>
+
+<div class="logo">
+Part | بارت
+</div>
+
+<div class="top-actions">
+
+<button class="notification-btn" onclick="showSection('notifications')">
+🔔
+<span class="notification-badge">4</span>
+</button>
+
+<div class="company-mini">
+
+<div class="company-avatar">
+ش
+</div>
+
+<span id="companyName">
+شركتي
+</span>
+
+</div>
+
+</div>
+
+</header>
+
+
+<aside class="sidebar" id="sidebar">
+
+<p class="sidebar-title">
+لوحة جهة التوظيف
+</p>
+
+
+<button class="nav-item active"
+onclick="showSection('home',this)">
+🏠 الرئيسية
+</button>
+
+
+<button class="nav-item"
+onclick="showSection('post-job',this)">
+➕ نشر وظيفة
+</button>
+
+
+<button class="nav-item"
+onclick="showSection('jobs',this)">
+📋 إدارة الوظائف
+</button>
+
+
+<button class="nav-item"
+onclick="showSection('applications',this)">
+👥 طلبات التوظيف
+</button>
+
+
+<button class="nav-item"
+onclick="showSection('candidates',this)">
+🔎 البحث عن المرشحين
+</button>
+
+
+<button class="nav-item"
+onclick="showSection('recommendations',this)">
+🤖 التوصيات الذكية
+</button>
+
+
+<button class="nav-item"
+onclick="showSection('contracts',this)">
+📝 إدارة العقود
+</button>
+
+
+<button class="nav-item"
+onclick="showSection('employees',this)">
+👨‍💼 الموظفون
+</button>
+
+
+<button class="nav-item"
+onclick="showSection('payments',this)">
+💳 المدفوعات
+</button>
+
+
+<button class="nav-item"
+onclick="showSection('ratings',this)">
+⭐ تقييم الموظفين
+</button>
+
+
+<button class="nav-item"
+onclick="showSection('notifications',this)">
+🔔 الإشعارات
+</button>
+
+
+<hr style="border:none;border-top:1px solid #eee;margin:15px 0;">
+
+
+<button class="nav-item logout"
+onclick="logout()">
+🚪 تسجيل الخروج
+</button>
+
+</aside>
+
+
+<main class="main">
+
+
+<!-- HOME -->
+
+<section id="home" class="page-section active">
+
+<div class="welcome">
+
+<h1>
+أهلًا بك في لوحة بارت 👋
+</h1>
+
+<p>
+أدر وظائفك الجزئية واستقطب أفضل المواهب بسهولة.
+</p>
+
+</div>
+
+
+<div class="stats-grid">
+
+<div class="stat-card">
+
+<h3>
+12
+</h3>
+
+<p>
+الوظائف المنشورة
+</p>
+
+</div>
+
+
+<div class="stat-card">
+
+<h3>
+48
+</h3>
+
+<p>
+طلبات التوظيف
+</p>
+
+</div>
+
+
+<div class="stat-card">
+
+<h3>
+8
+</h3>
+
+<p>
+الموظفون الحاليون
+</p>
+
+</div>
+
+
+<div class="stat-card">
+
+<h3>
+15
+</h3>
+
+<p>
+الوظائف قيد المراجعة
+</p>
+
+</div>
+
+</div>
+
+
+<div class="section-header">
+
+<h2>
+آخر الوظائف المنشورة
+</h2>
+
+<button class="btn primary"
+onclick="showSection('post-job')">
++ نشر وظيفة
+</button>
+
+</div>
+
+
+<div class="table-card">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+الوظيفة
+</th>
+
+<th>
+الموقع
+</th>
+
+<th>
+نوع العمل
+</th>
+
+<th>
+المتقدمون
+</th>
+
+<th>
+الحالة
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>
+موظف خدمة عملاء
+</td>
+
+<td>
+الرياض
+</td>
+
+<td>
+دوام جزئي
+</td>
+
+<td>
+18
+</td>
+
+<td>
+<span class="status active-status">
+نشطة
+</span>
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+مصمم محتوى
+</td>
+
+<td>
+عن بعد
+</td>
+
+<td>
+دوام جزئي
+</td>
+
+<td>
+12
+</td>
+
+<td>
+<span class="status active-status">
+نشطة
+</span>
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- POST JOB -->
+
+<section id="post-job" class="page-section">
+
+<div class="section-header">
+
+<h2>
+نشر وظيفة جديدة
+</h2>
+
+</div>
+
+
+<div class="form-card">
+
+<form id="jobForm">
+
+<div class="form-grid">
+
+
+<div class="form-group">
+
+<label>
+المسمى الوظيفي
+</label>
+
+<input
+type="text"
+id="jobTitle"
+placeholder="مثال: موظف خدمة عملاء"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+المجال
+</label>
+
+<select id="jobField">
+
+<option>
+خدمة العملاء
+</option>
+
+<option>
+التسويق
+</option>
+
+<option>
+التصميم
+</option>
+
+<option>
+البرمجة
+</option>
+
+<option>
+المبيعات
+</option>
+
+<option>
+إدخال البيانات
+</option>
+
+<option>
+التعليم
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+المدينة
+</label>
+
+<select id="jobCity">
+
+<option>
+الرياض
+</option>
+
+<option>
+جدة
+</option>
+
+<option>
+مكة
+</option>
+
+<option>
+المدينة المنورة
+</option>
+
+<option>
+الدمام
+</option>
+
+<option>
+الخبر
+</option>
+
+<option>
+عن بعد
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+نوع العمل
+</label>
+
+<select id="jobType">
+
+<option>
+حضوري
+</option>
+
+<option>
+عن بعد
+</option>
+
+<option>
+هجين
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+الراتب
+</label>
+
+<input
+type="text"
+id="jobSalary"
+placeholder="مثال: 3000 ريال"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+عدد ساعات العمل
+</label>
+
+<input
+type="text"
+id="jobHours"
+placeholder="مثال: 5 ساعات يوميًا"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+أيام العمل
+</label>
+
+<input
+type="text"
+id="jobDays"
+placeholder="مثال: الأحد - الخميس"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+عدد الموظفين المطلوبين
+</label>
+
+<input
+type="number"
+id="jobEmployees"
+min="1"
+value="1"
+required
+>
+
+</div>
+
+
+<div class="form-group full">
+
+<label>
+وصف الوظيفة
+</label>
+
+<textarea
+id="jobDescription"
+placeholder="اكتب وصفًا واضحًا للوظيفة والمهام المطلوبة..."
+required
+></textarea>
+
+</div>
+
+
+<div class="form-group full">
+
+<label>
+المهارات المطلوبة
+</label>
+
+<input
+type="text"
+id="jobSkills"
+placeholder="مثال: التواصل، خدمة العملاء، استخدام الحاسب"
+required
+>
+
+</div>
+
+
+</div>
+
+
+<div class="form-actions">
+
+<button
+type="submit"
+class="btn primary">
+نشر الوظيفة
+</button>
+
+<button
+type="reset"
+class="btn secondary">
+مسح البيانات
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</section>
+
+
+<!-- JOBS -->
+
+<section id="jobs" class="page-section">
+
+<div class="section-header">
+
+<h2>
+إدارة الوظائف
+</h2>
+
+<button class="btn primary"
+onclick="showSection('post-job')">
++ نشر وظيفة
+</button>
+
+</div>
+
+
+<div class="table-card">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+الوظيفة
+</th>
+
+<th>
+الموقع
+</th>
+
+<th>
+الراتب
+</th>
+
+<th>
+المتقدمون
+</th>
+
+<th>
+الحالة
+</th>
+
+<th>
+الإجراء
+</th>
+
+</tr>
+
+</thead>
+
+<tbody id="jobsTable">
+
+<tr>
+
+<td>
+موظف خدمة عملاء
+</td>
+
+<td>
+الرياض
+</td>
+
+<td>
+3000 ريال
+</td>
+
+<td>
+18
+</td>
+
+<td>
+<span class="status active-status">
+نشطة
+</span>
+</td>
+
+<td>
+
+<button class="btn secondary">
+عرض
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- APPLICATIONS -->
+
+<section id="applications" class="page-section">
+
+<div class="section-header">
+
+<h2>
+طلبات التوظيف
+</h2>
+
+</div>
+
+
+<div class="table-card">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+المتقدم
+</th>
+
+<th>
+الوظيفة
+</th>
+
+<th>
+التوافق
+</th>
+
+<th>
+التاريخ
+</th>
+
+<th>
+الحالة
+</th>
+
+<th>
+الإجراء
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>
+سارة أحمد
+</td>
+
+<td>
+موظف خدمة عملاء
+</td>
+
+<td>
+94%
+</td>
+
+<td>
+20 يوليو 2026
+</td>
+
+<td>
+<span class="status pending">
+قيد المراجعة
+</span>
+</td>
+
+<td>
+
+<button
+class="btn primary"
+onclick="showToast('تم قبول المتقدم بنجاح ✅')">
+قبول
+</button>
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+نورة محمد
+</td>
+
+<td>
+مصمم محتوى
+</td>
+
+<td>
+89%
+</td>
+
+<td>
+19 يوليو 2026
+</td>
+
+<td>
+<span class="status interview">
+مقابلة
+</span>
+</td>
+
+<td>
+
+<button
+class="btn secondary">
+عرض الملف
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- CANDIDATES -->
+
+<section id="candidates" class="page-section">
+
+<div class="section-header">
+
+<h2>
+البحث عن المرشحين
+</h2>
+
+</div>
+
+
+<div class="form-card" style="margin-bottom:25px;">
+
+<div class="form-grid">
+
+<div class="form-group">
+
+<label>
+المهارة أو التخصص
+</label>
+
+<input
+type="text"
+placeholder="مثال: خدمة العملاء"
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+المدينة
+</label>
+
+<select>
+
+<option>
+كل المدن
+</option>
+
+<option>
+الرياض
+</option>
+
+<option>
+جدة
+</option>
+
+<option>
+الدمام
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+<br>
+
+<button
+class="btn primary"
+onclick="showToast('تم البحث عن المرشحين 🔎')">
+بحث عن مرشحين
+</button>
+
+</div>
+
+
+<div class="candidate-grid">
+
+
+<div class="candidate-card">
+
+<div class="candidate-avatar">
+س
+</div>
+
+<h3>
+سارة أحمد
+</h3>
+
+<p>
+متخصصة خدمة عملاء
+</p>
+
+<p>
+📍 الرياض
+</p>
+
+<div class="match">
+⭐ 94% توافق
+</div>
+
+<button class="btn secondary">
+عرض الملف
+</button>
+
+</div>
+
+
+<div class="candidate-card">
+
+<div class="candidate-avatar">
+ن
+</div>
+
+<h3>
+نورة محمد
+</h3>
+
+<p>
+مصممة محتوى
+</p>
+
+<p>
+📍 جدة
+</p>
+
+<div class="match">
+⭐ 89% توافق
+</div>
+
+<button class="btn secondary">
+عرض الملف
+</button>
+
+</div>
+
+
+<div class="candidate-card">
+
+<div class="candidate-avatar">
+ع
+</div>
+
+<h3>
+عبدالله خالد
+</h3>
+
+<p>
+مطور برمجيات
+</p>
+
+<p>
+📍 الرياض
+</p>
+
+<div class="match">
+⭐ 86% توافق
+</div>
+
+<button class="btn secondary">
+عرض الملف
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- RECOMMENDATIONS -->
+
+<section id="recommendations" class="page-section">
+
+<div class="welcome">
+
+<h1>
+التوصيات الذكية 🤖
+</h1>
+
+<p>
+نظام بارت الذكي يقترح لك أفضل المرشحين بناءً على متطلبات الوظيفة.
+</p>
+
+</div>
+
+
+<div class="candidate-grid">
+
+
+<div class="candidate-card">
+
+<div class="candidate-avatar">
+س
+</div>
+
+<h3>
+سارة أحمد
+</h3>
+
+<p>
+مرشحة لوظيفة موظف خدمة عملاء
+</p>
+
+<div class="match">
+⭐ 94% توافق
+</div>
+
+<p>
+✓ المهارات مناسبة
+<br>
+✓ الموقع مناسب
+<br>
+✓ الوقت مناسب
+</p>
+
+<br>
+
+<button class="btn primary">
+عرض المرشحة
+</button>
+
+</div>
+
+
+<div class="candidate-card">
+
+<div class="candidate-avatar">
+ن
+</div>
+
+<h3>
+نورة محمد
+</h3>
+
+<p>
+مرشحة لوظيفة مصمم محتوى
+</p>
+
+<div class="match">
+⭐ 89% توافق
+</div>
+
+<p>
+✓ خبرة مناسبة
+<br>
+✓ تعمل عن بعد
+<br>
+✓ المهارات متوافقة
+</p>
+
+<br>
+
+<button class="btn primary">
+عرض المرشحة
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CONTRACTS -->
+
+<section id="contracts" class="page-section">
+
+<div class="section-header">
+
+<h2>
+إدارة العقود
+</h2>
+
+</div>
+
+
+<div class="table-card">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+الموظف
+</th>
+
+<th>
+الوظيفة
+</th>
+
+<th>
+تاريخ البداية
+</th>
+
+<th>
+الحالة
+</th>
+
+<th>
+الإجراء
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>
+عبدالله خالد
+</td>
+
+<td>
+مساعد مبرمج
+</td>
+
+<td>
+01 يوليو 2026
+</td>
+
+<td>
+
+<span class="status active-status">
+نشط
+</span>
+
+</td>
+
+<td>
+
+<button class="btn secondary">
+مراجعة العقد
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- EMPLOYEES -->
+
+<section id="employees" class="page-section">
+
+<div class="section-header">
+
+<h2>
+الموظفون
+</h2>
+
+</div>
+
+
+<div class="table-card">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+الموظف
+</th>
+
+<th>
+المسمى
+</th>
+
+<th>
+نوع العمل
+</th>
+
+<th>
+الحالة
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>
+عبدالله خالد
+</td>
+
+<td>
+مساعد مبرمج
+</td>
+
+<td>
+دوام جزئي
+</td>
+
+<td>
+
+<span class="status active-status">
+يعمل حاليًا
+</span>
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+سارة أحمد
+</td>
+
+<td>
+خدمة العملاء
+</td>
+
+<td>
+دوام جزئي
+</td>
+
+<td>
+
+<span class="status active-status">
+يعمل حاليًا
+</span>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- PAYMENTS -->
+
+<section id="payments" class="page-section">
+
+<div class="section-header">
+
+<h2>
+المدفوعات 💳
+</h2>
+
+</div>
+
+
+<div class="stats-grid">
+
+<div class="stat-card">
+
+<h3>
+12,500
+</h3>
+
+<p>
+إجمالي المدفوعات
+</p>
+
+</div>
+
+
+<div class="stat-card">
+
+<h3>
+3,000
+</h3>
+
+<p>
+الدفعات القادمة
+</p>
+
+</div>
+
+</div>
+
+
+<div class="table-card">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+الموظف
+</th>
+
+<th>
+المبلغ
+</th>
+
+<th>
+التاريخ
+</th>
+
+<th>
+الحالة
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>
+عبدالله خالد
+</td>
+
+<td>
+1,500 ريال
+</td>
+
+<td>
+01 يوليو 2026
+</td>
+
+<td>
+
+<span class="status active-status">
+تم الدفع
+</span>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- RATINGS -->
+
+<section id="ratings" class="page-section">
+
+<div class="section-header">
+
+<h2>
+تقييم الموظفين ⭐
+</h2>
+
+</div>
+
+
+<div class="candidate-grid">
+
+
+<div class="candidate-card">
+
+<div class="candidate-avatar">
+ع
+</div>
+
+<h3>
+عبدالله خالد
+</h3>
+
+<p>
+مساعد مبرمج
+</p>
+
+<div class="match">
+⭐⭐⭐⭐⭐ 5.0
+</div>
+
+<button
+class="btn primary"
+onclick="showToast('تم فتح نموذج التقييم ⭐')">
+تقييم الموظف
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- NOTIFICATIONS -->
+
+<section id="notifications" class="page-section">
+
+<div class="section-header">
+
+<h2>
+الإشعارات 🔔
+</h2>
+
+</div>
+
+
+<div class="empty-state">
+
+<div>
+🔔
+</div>
+
+<h3>
+لديك 4 إشعارات جديدة
+</h3>
+
+<p>
+طلب توظيف جديد، ومرشحون مناسبون لوظائفك.
+</p>
+
+<br>
+
+<button
+class="btn primary"
+onclick="showToast('تم تحديد الإشعارات كمقروءة ✅')">
+تحديد الكل كمقروء
+</button>
+
+</div>
+
+</section>
+
+
+</main>
+
+
+<script>
+
+
+function showSection(sectionId,button){
+
+document
+.querySelectorAll(".page-section")
+.forEach(section=>{
+section.classList.remove("active");
+});
+
+
+const section=document.getElementById(sectionId);
+
+if(section){
+section.classList.add("active");
+}
+
+
+document
+.querySelectorAll(".nav-item")
+.forEach(item=>{
+item.classList.remove("active");
+});
+
+
+if(button){
+button.classList.add("active");
+}
+
+
+document
+.getElementById("sidebar")
+.classList.remove("open");
+
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+
+function toggleSidebar(){
+
+document
+.getElementById("sidebar")
+.classList.toggle("open");
+
+}
+
+
+function showToast(message){
+
+const toast=document.createElement("div");
+
+toast.textContent=message;
+
+toast.style.position="fixed";
+
+toast.style.bottom="25px";
+
+toast.style.left="25px";
+
+toast.style.background="#1f2937";
+
+toast.style.color="white";
+
+toast.style.padding="15px 20px";
+
+toast.style.borderRadius="10px";
+
+toast.style.zIndex="9999";
+
+document.body.appendChild(toast);
+
+setTimeout(()=>{
+toast.remove();
+},3000);
+
+}
+
+
+function logout(){
+
+if(confirm("هل أنت متأكد من تسجيل الخروج؟")){
+
+localStorage.removeItem("isLoggedIn");
+
+localStorage.removeItem("currentUser");
+
+window.location.href="login.html";
+
+}
+
+}
+
+
+document
+.getElementById("jobForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+
+const job={
+
+title:
+document.getElementById("jobTitle").value,
+
+field:
+document.getElementById("jobField").value,
+
+city:
+document.getElementById("jobCity").value,
+
+type:
+document.getElementById("jobType").value,
+
+salary:
+document.getElementById("jobSalary").value,
+
+hours:
+document.getElementById("jobHours").value,
+
+days:
+document.getElementById("jobDays").value,
+
+employees:
+document.getElementById("jobEmployees").value,
+
+description:
+document.getElementById("jobDescription").value,
+
+skills:
+document.getElementById("jobSkills").value
+
+};
+
+/* Keep newly posted jobs visible on the public jobs page as well. */
+if (window.PartBart) {
+    PartBart.postJob({...job, experience:"مبتدئ"});
+}
+
+
+let jobs=
+JSON.parse(
+localStorage.getItem("partBartJobs")
+)||[];
+
+
+jobs.push(job);
+
+
+localStorage.setItem(
+"partBartJobs",
+JSON.stringify(jobs)
+);
+
+
+showToast(
+"تم نشر الوظيفة بنجاح ✅"
+);
+
+
+this.reset();
+
+
+setTimeout(()=>{
+
+showSection("jobs");
+
+},1000);
+
+});
+
+
+</script>
+
+<script src="part-bart-app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const form=document.getElementById('jobForm'); if(form){form.addEventListener('submit',()=>setTimeout(()=>{const last=PartBart.data().jobs[0];if(last)PartBart.notify(`تم نشر وظيفة ${last.title} ويمكن للباحثين رؤيتها الآن.`)},0))}
+ const table=document.getElementById('jobsTable'); if(table){const mine=PartBart.data().jobs.slice(0,8);table.innerHTML=mine.map(j=>`<tr><td>${j.title}</td><td>${j.city}</td><td>${j.salary}</td><td>0</td><td><span class="status active-status">نشطة</span></td><td><a class="btn secondary" href="job-details.html?id=${j.id}">عرض</a></td></tr>`).join('')}
+});
+</script>
+</body>
+
+</html>
